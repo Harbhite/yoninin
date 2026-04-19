@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { 
   BrainCircuit, 
   Globe2, 
@@ -83,14 +83,16 @@ function CustomCursor() {
 function Header({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => void }) {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-8 bg-transparent">
-      <div className="font-mono text-xs font-bold tracking-[0.3em] uppercase cursor-pointer text-[#1a1a1a] dark:text-white">
+      <a href="#hero" className="font-mono text-xs font-bold tracking-[0.3em] uppercase cursor-pointer text-[#1a1a1a] dark:text-white hover:opacity-60 transition-opacity">
         Habibi
-      </div>
+      </a>
       
       <div className="hidden md:flex gap-12 font-mono text-[10px] uppercase tracking-[0.2em] text-[#1a1a1a]/40 dark:text-white/40">
-        <a href="#" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Law & Geo</a>
-        <a href="#" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Dev & AI</a>
-        <a href="#" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Philosophy</a>
+        <a href="#about" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Law & Geo</a>
+        <a href="#interests" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Obsessions</a>
+        <a href="#skills" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Dev & AI</a>
+        <a href="#projects" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Works</a>
+        <a href="#contact" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Contact</a>
       </div>
 
       <div className="flex items-center gap-6">
@@ -121,7 +123,7 @@ function Header({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
 
 function Hero() {
   return (
-    <section className="relative h-screen flex flex-col justify-center px-6 md:px-12 pt-20">
+    <section id="hero" className="relative h-screen flex flex-col justify-center px-6 md:px-12 pt-20">
       <div className="w-full relative max-w-5xl">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -194,12 +196,12 @@ function Marquee() {
 
 function About() {
   return (
-    <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-8 items-center border-b border-[#1a1a1a]/5 dark:border-white/10">
+    <section id="about" className="py-32 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-8 items-center border-b border-[#1a1a1a]/5 dark:border-white/10">
       <motion.div
         initial={{ opacity: 0, x: -50 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
       >
         <h2 className="font-serif text-5xl md:text-7xl leading-none mb-8 text-[#1a1a1a] dark:text-white">
           The <span className="italic text-[#1a1a1a]/40 dark:text-white/50">Duality</span> <br/> of a Nerd.
@@ -210,7 +212,7 @@ function About() {
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, delay: 0.2 }}
+        transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         className="space-y-6 text-lg md:text-xl text-[#1a1a1a]/60 dark:text-white/70 font-light leading-relaxed"
       >
         <p>
@@ -241,11 +243,12 @@ const topics = [
 
 function Interests() {
   return (
-    <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+    <section id="interests" className="py-32 px-6 md:px-12 max-w-7xl mx-auto">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="mb-20 text-center"
       >
         <h3 className="font-mono text-sm tracking-widest uppercase text-[#1a1a1a]/30 dark:text-white/50 mb-4 drop-shadow-sm">Obsessions</h3>
@@ -306,11 +309,12 @@ const skillCategories = [
 
 function Skills() {
   return (
-    <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-[#1a1a1a]/5 dark:border-white/10 overflow-hidden">
+    <section id="skills" className="py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-[#1a1a1a]/5 dark:border-white/10 overflow-hidden">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="mb-20 text-center"
       >
         <h3 className="font-mono text-sm tracking-widest uppercase text-[#1a1a1a]/30 dark:text-white/50 mb-4 drop-shadow-sm">Expertise</h3>
@@ -365,9 +369,15 @@ const fragments = [
 
 function Fragments() {
   return (
-    <section className="py-32 bg-stone-100/30 dark:bg-zinc-900/30 border-y border-[#1a1a1a]/5 dark:border-white/5 overflow-hidden">
+    <section id="fragments" className="py-32 bg-stone-100/30 dark:bg-zinc-900/30 border-y border-[#1a1a1a]/5 dark:border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row items-center justify-between gap-12"
+        >
           <div className="md:w-1/3">
             <h3 className="font-mono text-sm tracking-widest uppercase text-[#1a1a1a]/20 dark:text-white/30 mb-4">Fragments</h3>
             <h2 className="font-serif text-4xl md:text-5xl italic leading-tight text-[#1a1a1a] dark:text-white">Poetry in <br/> the Machine.</h2>
@@ -389,7 +399,7 @@ function Fragments() {
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -467,11 +477,12 @@ function Projects() {
   };
 
   return (
-    <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-[#1a1a1a]/5 dark:border-white/10">
+    <section id="projects" className="py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-[#1a1a1a]/5 dark:border-white/10">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="mb-20 text-center"
       >
         <h3 className="font-mono text-sm tracking-widest uppercase text-[#1a1a1a]/30 dark:text-white/50 mb-4 drop-shadow-sm">Portfolio</h3>
@@ -636,6 +647,99 @@ function Projects() {
   );
 }
 
+function Contact() {
+  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate API call
+    setTimeout(() => {
+      console.log('Form submitted:', formState);
+      setIsSubmitting(false);
+      setIsSuccess(true);
+      setFormState({ name: '', email: '', message: '' });
+      setTimeout(() => setIsSuccess(false), 5000);
+    }, 1500);
+  };
+
+  return (
+    <section id="contact" className="py-32 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row gap-16 border-t border-[#1a1a1a]/5 dark:border-white/10">
+      <div className="md:w-1/2">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h3 className="font-mono text-sm tracking-widest uppercase text-[#1a1a1a]/30 dark:text-white/50 mb-4">Inquiry</h3>
+          <h2 className="font-serif text-5xl md:text-7xl mb-8 text-[#1a1a1a] dark:text-white">
+            Construct <br /> a <span className="italic">Dialogue.</span>
+          </h2>
+          <p className="text-[#1a1a1a]/50 dark:text-white/50 text-lg md:text-xl font-light leading-relaxed max-w-md">
+            Whether for collaboration, legal discourse, or code exploration, my coordinates are open for transmission.
+          </p>
+        </motion.div>
+      </div>
+
+      <div className="md:w-1/2">
+        <motion.form 
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col gap-8"
+        >
+          <div className="flex flex-col gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-widest text-[#1a1a1a]/40 dark:text-white/40">Identity</label>
+            <input 
+              required
+              type="text" 
+              placeholder="Name or Pseudonym" 
+              value={formState.name}
+              onChange={(e) => setFormState({...formState, name: e.target.value})}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-widest text-[#1a1a1a]/40 dark:text-white/40">Coordinate</label>
+            <input 
+              required
+              type="email" 
+              placeholder="email@example.com" 
+              value={formState.email}
+              onChange={(e) => setFormState({...formState, email: e.target.value})}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-widest text-[#1a1a1a]/40 dark:text-white/40">Message</label>
+            <textarea 
+              required
+              rows={4} 
+              placeholder="State your intent..." 
+              value={formState.message}
+              onChange={(e) => setFormState({...formState, message: e.target.value})}
+            />
+          </div>
+          
+          <button 
+            disabled={isSubmitting || isSuccess}
+            type="submit"
+            className="group relative flex items-center justify-between px-8 py-5 border border-[#1a1a1a] dark:border-white overflow-hidden transition-all hover:bg-[#1a1a1a] dark:hover:bg-white hover:text-[#f5f2ed] dark:hover:text-[#1a1a1a] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <span className="font-mono text-xs uppercase tracking-[0.2em] relative z-10 transition-colors">
+              {isSubmitting ? 'Transmitting...' : isSuccess ? 'Received.' : 'Initiate Transmission'}
+            </span>
+            <ExternalLink size={16} className="relative z-10 transition-transform group-hover:translate-x-1" />
+          </button>
+        </motion.form>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="py-20 md:py-32 bg-[#f5f2ed] dark:bg-black text-[#1a1a1a] dark:text-white text-center relative overflow-hidden transition-colors">
@@ -686,6 +790,7 @@ export default function App() {
       <Skills />
       <Fragments />
       <Projects />
+      <Contact />
       <Footer />
     </div>
   );

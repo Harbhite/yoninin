@@ -20,9 +20,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom form styles for the editorial look */
+/* Custom form styles with refined focus glow */
 input, textarea {
-  @apply bg-transparent border-b border-[#1a1a1a]/10 dark:border-white/10 py-4 focus:outline-none focus:border-[#1a1a1a] dark:focus:border-white transition-colors placeholder:text-[#1a1a1a]/20 dark:placeholder:text-white/20;
+  @apply bg-transparent border-b border-[#1a1a1a]/10 dark:border-white/10 py-5 focus:outline-none transition-all duration-500 placeholder:text-[#1a1a1a]/20 dark:placeholder:text-white/20;
+}
+
+input:focus, textarea:focus {
+  @apply border-[#1a1a1a] dark:border-white;
+  box-shadow: 0 4px 0 -2px currentColor;
+}
+
+.dark input:focus, .dark textarea:focus {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
 }
 
 /* Hide scrollbar for smooth seamless look */

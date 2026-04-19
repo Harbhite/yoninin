@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { HashRouter, Routes, Route, Link, useParams, useLocation } from 'react-router-dom';
 import { 
   BrainCircuit, 
   Globe2, 
@@ -81,21 +82,31 @@ function CustomCursor() {
 }
 
 function Header({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => void }) {
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-8 bg-transparent">
-      <a href="#hero" className="font-mono text-xs font-bold tracking-[0.3em] uppercase cursor-pointer text-[#1a1a1a] dark:text-white hover:opacity-60 transition-opacity">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-8 bg-transparent pointer-events-none">
+      <Link to="/" className="font-mono text-xs font-bold tracking-[0.3em] uppercase cursor-pointer text-[#1a1a1a] dark:text-white hover:opacity-60 transition-opacity pointer-events-auto">
         Habibi
-      </a>
+      </Link>
       
-      <div className="hidden md:flex gap-12 font-mono text-[10px] uppercase tracking-[0.2em] text-[#1a1a1a]/40 dark:text-white/40">
-        <a href="#about" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Law & Geo</a>
-        <a href="#interests" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Obsessions</a>
-        <a href="#skills" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Dev & AI</a>
-        <a href="#projects" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Works</a>
-        <a href="#contact" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Contact</a>
+      <div className="hidden md:flex gap-12 font-mono text-[10px] uppercase tracking-[0.2em] text-[#1a1a1a]/40 dark:text-white/40 pointer-events-auto">
+        {isHomePage ? (
+          <>
+            <a href="#about" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Law & Geo</a>
+            <a href="#interests" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Obsessions</a>
+            <a href="#skills" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Dev & AI</a>
+            <a href="#projects" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Works</a>
+            <a href="#writings" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Essays</a>
+            <a href="#contact" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Contact</a>
+          </>
+        ) : (
+          <Link to="/" className="hover:text-[#1a1a1a] dark:hover:text-white transition-colors">Back to Portfolio</Link>
+        )}
       </div>
 
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-6 pointer-events-auto">
         <motion.button 
           onClick={toggleTheme}
           whileHover={{ scale: 1.1 }}
@@ -112,10 +123,6 @@ function Header({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
             {isDark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
           </motion.div>
         </motion.button>
-        <button className="flex flex-col gap-1.5 cursor-pointer">
-          <div className="w-6 h-px bg-[#1a1a1a] dark:bg-white" />
-          <div className="w-6 h-px bg-[#1a1a1a] dark:bg-white" />
-        </button>
       </div>
     </nav>
   );
@@ -647,6 +654,306 @@ function Projects() {
   );
 }
 
+const writings = [
+  {
+    slug: "algorithmic-courtroom",
+    title: "The Algorithmic Courtroom",
+    excerpt: "Exploring the tension between deterministic code and the interpretive nature of judicial discretion. Can justice be computed?",
+    fullContent: `
+      ## The Collision of Logic and Law
+
+      In the hallowed halls of jurisdiction, we have long relied on the "interpretive human mind" to bridge the gap between fixed statutes and fluid reality. However, as silicon architectures begin to mirror judicial processes, we find ourselves at a crossroads.
+
+      ### The Deterministic Fallacy
+      Statutes are often written with deliberate ambiguity—concepts like "reasonableness" or "fairness" are designed to be context-dependent. Algorithms, primarily those based on binary logic, struggle with this vacuum. When we encode a law into a smart contract, we remove the "human exception" that has historically protected citizens from the unintended consequences of rigid rule application.
+
+      ### Silicon Precedent
+      If an AI is trained on historical case data, it doesn't just learn the law; it learns the biases of the era. The danger lies in the "black box" nature of these systems. Unlike a judge who must provide a reasoned opinion subject to appeal, a machine-learning model offers a prediction that is statistically significant but legally opaque.
+
+      ### Conclusion
+      We must not seek to replace the judge with the CPU, but rather use the CPU to enhance the judge's ability to see patterns across massive datasets. The final word must remain human, for justice is not just a calculation—it is an act of communal conscience.
+    `,
+    date: "April 2024",
+    readTime: "12 min",
+    type: "Essay",
+    style: "editorial",
+    image: "https://picsum.photos/seed/justice/1200/800?blur=2"
+  },
+  {
+    slug: "stanzas-in-syntax",
+    title: "Stanzas in Syntax",
+    excerpt: "A meditation on the lyrical qualities of well-structured code and why every developer should write poetry.",
+    fullContent: `
+      ## Code as Poem
+
+      There is a specific silence that follows a successful compilation—a clarity that mirrors the finality of a perfect stanza.
+
+      ### The Economy of Language
+      Both poets and programmers are obsessed with economy. Every character must justify its existence. A refactored function that does twice the work in half the lines is a masterpiece of minimalist verse.
+
+      ### Rhythm and Loop
+      Consider the 'for' loop. It is a recurring refrain. It is the rhythmic pulse of the machine. When we write recursive functions, we are writing villanelles—repeating themes that fold back into themselves until they reach a base-case epiphany.
+
+      ### Why Write Both?
+      Writing poetry trains the brain to handle ambiguity and metaphor. Writing code trains the brain to handle structure and consequence. Together, they create a balanced mind capable of dreaming in logic.
+    `,
+    date: "Feb 2024",
+    readTime: "8 min",
+    type: "Fragment",
+    style: "minimal",
+    image: "https://picsum.photos/seed/poetry/1200/800?blur=4"
+  },
+  {
+    slug: "geopolitics-of-silicon",
+    title: "The Geopolitics of Silicon",
+    excerpt: "Analyzing the strategic importance of semiconductor supply chains in the current chess game of global powers.",
+    fullContent: `
+      ## The New Oil
+
+      Semiconductors are the bedrock of modern civilization. They are the tactical advantage in the 21st century.
+
+      ### The Choke Point
+      The global supply chain for cutting-edge chips is arguably the most complex and fragile infrastructure ever created. From the Dutch lithography machines to the Taiwanese fabrication labs, the path to a single 5nm chip crosses more geopolitical borders than almost any other commodity.
+
+      ### Sovereignty and Scale
+      Nations are now treating fab construction as a matter of national security. The era of "globalized efficiency" is giving way to "strategic resilience."
+
+      ### The Future
+      As AI demands move from the cloud to the edge, the local capacity to manufacture high-density silicon will define the economic hierarchies of the next decade.
+    `,
+    date: "Dec 2023",
+    readTime: "15 min",
+    type: "Analysis",
+    style: "bold",
+    image: "https://picsum.photos/seed/chips/1200/800?grayscale"
+  },
+  {
+    slug: "lex-automata",
+    title: "Lex Automata",
+    excerpt: "Initial thoughts on the formalization of legal logic into executable smart contracts. A bridge between trust and code.",
+    fullContent: `
+      ## Formalizing Trust
+
+      Smart contracts are not legal contracts, but they are a new medium for legal expression.
+
+      ### Execution vs Interpretation
+      A smart contract executes. A legal contract is interpreted. The goal of "Lex Automata" is to find the intersection where execution is so precise that interpretation becomes redundant.
+
+      ### Decentralized Jurisprudence
+      Can we create a court that runs on a blockchain? DAOs are already experimenting with this. The challenge is ensuring that 'Code is Law' does not become 'Code is Tyranny'.
+    `,
+    date: "Nov 2023",
+    readTime: "5 min",
+    type: "Note",
+    style: "minimal",
+    image: "https://picsum.photos/seed/legalcode/1200/800"
+  }
+];
+
+function WritingPieceDetail() {
+  const { slug } = useParams();
+  const piece = writings.find(w => w.slug === slug);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  if (!piece) return <div className="p-32 text-center">Fragment not found in the archives.</div>;
+
+  return (
+    <motion.main 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="min-h-screen bg-[#f5f2ed] dark:bg-[#050505] pt-32 pb-64 px-6 md:px-12"
+    >
+      <div className="max-w-4xl mx-auto">
+        <motion.div
+           initial={{ opacity: 0, y: 30 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="flex items-center gap-4 mb-8">
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#1a1a1a]/40 dark:text-white/40">
+              {piece.type}
+            </span>
+            <div className="w-8 h-px bg-[#1a1a1a]/10 dark:bg-white/10" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#1a1a1a]/40 dark:text-white/40">
+              {piece.date}
+            </span>
+          </div>
+
+          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-none mb-12 text-[#1a1a1a] dark:text-white">
+            {piece.title}
+          </h1>
+
+          <div className="aspect-[21/9] w-full overflow-hidden rounded-[2rem] mb-20 border border-[#1a1a1a]/5 dark:border-white/5">
+            <img 
+              src={piece.image} 
+              alt={piece.title} 
+              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-none"
+        >
+          <div className="font-light leading-relaxed text-[#1a1a1a]/80 dark:text-white/80 whitespace-pre-line selection:bg-[#1a1a1a] selection:text-white dark:selection:bg-white dark:selection:text-black text-xl md:text-2xl space-y-12">
+            {piece.fullContent.split('\n\n').map((para, i) => {
+              if (para.trim().startsWith('##')) {
+                return (
+                  <h2 key={i} className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#1a1a1a] dark:text-white mt-20 mb-8">
+                    {para.replace('##', '').trim()}
+                  </h2>
+                );
+              }
+              if (para.trim().startsWith('###')) {
+                return (
+                  <h3 key={i} className="font-mono text-xs uppercase tracking-[0.4em] text-[#1a1a1a]/40 dark:text-white/40 mt-12 mb-6">
+                    {para.replace('###', '').trim()}
+                  </h3>
+                );
+              }
+              return (
+                <p key={i} className="mb-8 last:mb-0">
+                  {para.trim()}
+                </p>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="mt-32 pt-16 border-t border-[#1a1a1a]/5 dark:border-white/5"
+        >
+          <Link to="/" className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#1a1a1a]/40 dark:text-white/40 hover:text-[#1a1a1a] dark:hover:text-white transition-colors">
+            ← Return to Interface
+          </Link>
+        </motion.div>
+      </div>
+    </motion.main>
+  );
+}
+
+function Writings() {
+  return (
+    <section id="writings" className="py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-[#1a1a1a]/5 dark:border-white/10">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-24"
+      >
+        <h3 className="font-mono text-sm tracking-widest uppercase text-[#1a1a1a]/30 dark:text-white/50 mb-4 text-center md:text-left">Literary Coordinates</h3>
+        <h2 className="font-serif text-5xl md:text-8xl leading-[0.8] tracking-tighter text-[#1a1a1a] dark:text-white text-center md:text-left">
+          Writings & <br className="hidden md:block"/> <span className="italic">Fragments.</span>
+        </h2>
+      </motion.div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {writings.map((piece, i) => {
+          const isEditorial = piece.style === 'editorial';
+          const isBold = piece.style === 'bold';
+          const isMinimal = piece.style === 'minimal';
+
+          return (
+            <motion.article 
+              key={i}
+              initial={{ opacity: 0, scale: 0.95, y: 40 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className={`group relative flex flex-col justify-between transition-all duration-500 overflow-hidden ${
+                isEditorial ? 'md:col-span-2 p-0 rounded-[2.5rem] bg-white dark:bg-[#0a0a0a] border border-[#1a1a1a]/5 dark:border-white/10' :
+                isBold ? 'bg-[#1a1a1a] dark:bg-white text-white dark:text-black p-10 rounded-[2rem]' :
+                'bg-stone-50 dark:bg-[#050505] p-8 rounded-[2rem] border border-[#1a1a1a]/5 dark:border-white/10'
+              }`}
+            >
+              {isEditorial ? (
+                <div className="flex flex-col lg:flex-row h-full min-h-[500px]">
+                  <div className="lg:w-1/2 overflow-hidden h-64 lg:h-auto">
+                    <img 
+                      src={piece.image} 
+                      alt={piece.title} 
+                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="lg:w-1/2 p-10 md:p-14 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-4 mb-8">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#1a1a1a]/40 dark:text-white/40">
+                          {piece.type}
+                        </span>
+                        <div className="w-6 h-px bg-[#1a1a1a]/10 dark:bg-white/10" />
+                        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#1a1a1a]/40 dark:text-white/40">
+                          {piece.readTime}
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-4xl md:text-5xl lg:text-5xl leading-none mb-8 text-[#1a1a1a] dark:text-white group-hover:italic transition-all">
+                        {piece.title}
+                      </h3>
+                      <p className="text-[#1a1a1a]/60 dark:text-white/70 text-lg md:text-xl font-light leading-relaxed mb-8">
+                        {piece.excerpt}
+                      </p>
+                    </div>
+                    <Link 
+                      to={`/writing/${piece.slug}`}
+                      className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[#1a1a1a] dark:text-white hover:gap-6 transition-all"
+                    >
+                      Read Essay <ExternalLink size={14} />
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div>
+                    <div className="flex items-center justify-between mb-8">
+                      <span className={`font-mono text-[10px] uppercase tracking-[0.2em] ${isBold ? 'opacity-60' : 'text-[#1a1a1a]/40 dark:text-white/40'}`}>
+                        {piece.type}
+                      </span>
+                      <span className={`font-mono text-[10px] uppercase tracking-widest ${isBold ? 'opacity-40' : 'text-[#1a1a1a]/20 dark:text-white/20'}`}>
+                        {piece.readTime}
+                      </span>
+                    </div>
+                    <h3 className={`font-serif leading-[1.1] mb-6 transition-all ${
+                      isBold ? 'text-4xl text-white dark:text-black' : 'text-2xl md:text-3xl text-[#1a1a1a] dark:text-white'
+                    }`}>
+                      {piece.title}
+                    </h3>
+                    <p className={`font-light leading-relaxed mb-8 ${isBold ? 'opacity-80' : 'text-[#1a1a1a]/60 dark:text-white/70 text-base'}`}>
+                      {piece.excerpt}
+                    </p>
+                  </div>
+                  
+                  <Link 
+                    to={`/writing/${piece.slug}`}
+                    className={`inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] transition-all hover:gap-6 ${
+                      isBold ? 'text-white dark:text-black' : 'text-[#1a1a1a] dark:text-white'
+                    }`}
+                  >
+                    Read Piece <ExternalLink size={14} />
+                  </Link>
+                </>
+              )}
+            </motion.article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -701,6 +1008,7 @@ function Contact() {
               placeholder="Name or Pseudonym" 
               value={formState.name}
               onChange={(e) => setFormState({...formState, name: e.target.value})}
+              className="placeholder:italic placeholder:opacity-50 transition-all duration-500"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -711,6 +1019,7 @@ function Contact() {
               placeholder="email@example.com" 
               value={formState.email}
               onChange={(e) => setFormState({...formState, email: e.target.value})}
+              className="placeholder:italic placeholder:opacity-50 transition-all duration-500"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -721,6 +1030,7 @@ function Contact() {
               placeholder="State your intent..." 
               value={formState.message}
               onChange={(e) => setFormState({...formState, message: e.target.value})}
+              className="placeholder:italic placeholder:opacity-50 transition-all duration-500"
             />
           </div>
           
@@ -768,6 +1078,22 @@ function Footer() {
   );
 }
 
+function Portfolio() {
+  return (
+    <>
+      <Hero />
+      <Marquee />
+      <About />
+      <Interests />
+      <Skills />
+      <Fragments />
+      <Projects />
+      <Writings />
+      <Contact />
+    </>
+  );
+}
+
 export default function App() {
   const [isDark, setIsDark] = useState(true);
 
@@ -781,17 +1107,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f5f2ed] transition-colors dark:bg-black text-[#1a1a1a] dark:text-white selection:bg-[#1a1a1a] dark:selection:bg-white selection:text-[#f5f2ed] dark:selection:text-black md:cursor-none">
-      <CustomCursor />
-      <Header isDark={isDark} toggleTheme={() => setIsDark(!isDark)} />
-      <Hero />
-      <Marquee />
-      <About />
-      <Interests />
-      <Skills />
-      <Fragments />
-      <Projects />
-      <Contact />
-      <Footer />
+      <HashRouter>
+        <CustomCursor />
+        <Header isDark={isDark} toggleTheme={() => setIsDark(!isDark)} />
+        <Routes>
+          <Route path="/" element={<Portfolio />} />
+          <Route path="/writing/:slug" element={<WritingPieceDetail />} />
+        </Routes>
+        <Footer />
+      </HashRouter>
     </div>
   );
 }

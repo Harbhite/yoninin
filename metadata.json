@@ -1,6 +1,6 @@
 {
   "name": "Remix: Habibi Portfolio",
-  "description": "Scroll Interactive animated portfolio for Adegboye Habeeb Temitope, a law student, developer, writer, and poet with dual editorial and playful studio homepage modes.",
+  "description": "Interactive animated portfolio for Adegboye Habeeb Temitope, a law student, developer, writer, and poet featuring 3 design archetypes: Editorial, Studio Doodles, and Curator (Manila Folder Tabs & Dual-Pane Case Studies).",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -22,9 +22,12 @@ import {
   Sun,
   Moon,
   Compass,
-  Sparkles
+  Sparkles,
+  Layers,
+  Check
 } from 'lucide-react';
 import { PlayfulPortfolio } from './components/PlayfulPortfolio';
+import { CuratorPortfolio } from './components/CuratorPortfolio';
 
 function CustomCursor() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -87,15 +90,30 @@ function Header({
   isDark, 
   toggleTheme,
   homepageMode,
-  toggleHomepageMode
+  setHomepageMode
 }: { 
   isDark: boolean; 
   toggleTheme: () => void;
-  homepageMode: 'editorial' | 'playful';
-  toggleHomepageMode: () => void;
+  homepageMode: 'editorial' | 'playful' | 'curator';
+  setHomepageMode: (mode: 'editorial' | 'playful' | 'curator') => void;
 }) {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
+  const [isSwitcherOpen, setIsSwitcherOpen] = useState(false);
+
+  const getModeInfo = (mode: 'editorial' | 'playful' | 'curator') => {
+    switch (mode) {
+      case 'editorial':
+        return { label: 'Editorial', icon: BookOpen, desc: 'Magazine layout' };
+      case 'playful':
+        return { label: 'Studio', icon: Sparkles, desc: 'Playful doodles' };
+      case 'curator':
+        return { label: 'Curator', icon: Layers, desc: 'Folder & dual-pane' };
+    }
+  };
+
+  const currentInfo = getModeInfo(homepageMode);
+  const CurrentIcon = currentInfo.icon;
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-6 md:py-8 bg-transparent pointer-events-none">
@@ -120,30 +138,62 @@ function Header({
 
       <div className="flex items-center gap-3 md:gap-4 pointer-events-auto">
         {/* Style switch button beside light button */}
-        <motion.button
-          onClick={toggleHomepageMode}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="relative h-10 px-3.5 flex items-center gap-2 cursor-pointer group rounded-full border border-[#1a1a1a]/15 dark:border-white/15 hover:border-[#1a1a1a]/40 dark:hover:border-white/40 bg-white/70 dark:bg-stone-900/70 backdrop-blur-md transition-all shadow-sm"
-          title={`Switch to ${homepageMode === 'editorial' ? 'Studio' : 'Editorial'} Layout`}
-          aria-label="Toggle Homepage Layout"
-        >
-          {homepageMode === 'editorial' ? (
-            <>
-              <Sparkles size={14} className="text-[#c24b10] dark:text-[#ea580c] animate-pulse" />
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#1a1a1a]/80 dark:text-white/80 font-semibold">
-                Studio View
-              </span>
-            </>
-          ) : (
-            <>
-              <BookOpen size={14} className="text-stone-700 dark:text-stone-300" />
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#1a1a1a]/80 dark:text-white/80 font-semibold">
-                Editorial View
-              </span>
-            </>
-          )}
-        </motion.button>
+        <div className="relative">
+          <motion.button
+            onClick={() => setIsSwitcherOpen(!isSwitcherOpen)}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="relative h-10 px-3.5 flex items-center gap-2 cursor-pointer group rounded-full border border-[#1a1a1a]/15 dark:border-white/15 hover:border-[#1a1a1a]/40 dark:hover:border-white/40 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md transition-all shadow-sm"
+            title="Switch Portfolio Theme Layout"
+            aria-label="Toggle Portfolio Layout"
+          >
+            <CurrentIcon size={14} className={homepageMode === 'playful' ? 'text-[#c24b10] dark:text-[#ea580c]' : homepageMode === 'curator' ? 'text-[#0052ff]' : 'text-stone-700 dark:text-stone-300'} />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#1a1a1a]/80 dark:text-white/80 font-bold">
+              {currentInfo.label} View
+            </span>
+          </motion.button>
+
+          {/* Dropdown Menu */}
+          <AnimatePresence>
+            {isSwitcherOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                className="absolute right-0 top-12 w-52 bg-white/95 dark:bg-stone-900/95 backdrop-blur-xl border border-stone-200 dark:border-stone-800 rounded-2xl p-1.5 shadow-2xl z-50 space-y-1"
+              >
+                {(['editorial', 'playful', 'curator'] as const).map((mode) => {
+                  const info = getModeInfo(mode);
+                  const Icon = info.icon;
+                  const isSelected = homepageMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      onClick={() => {
+                        setHomepageMode(mode);
+                        setIsSwitcherOpen(false);
+                      }}
+                      className={`w-full text-left px-3 py-2 rounded-xl flex items-center justify-between transition-colors text-xs cursor-pointer ${
+                        isSelected 
+                          ? 'bg-stone-100 dark:bg-stone-800 font-bold text-stone-900 dark:text-white' 
+                          : 'text-stone-600 dark:text-stone-400 hover:bg-stone-50 dark:hover:bg-stone-800/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Icon size={14} className={mode === 'playful' ? 'text-[#c24b10]' : mode === 'curator' ? 'text-[#0052ff]' : 'text-stone-600 dark:text-stone-400'} />
+                        <div>
+                          <div className="leading-tight">{info.label}</div>
+                          <div className="font-mono text-[9px] text-stone-400 font-normal">{info.desc}</div>
+                        </div>
+                      </div>
+                      {isSelected && <Check size={14} className="text-emerald-500" />}
+                    </button>
+                  );
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         {/* Theme toggle */}
         <motion.button 
@@ -1135,9 +1185,12 @@ function Portfolio() {
 
 export default function App() {
   const [isDark, setIsDark] = useState(true);
-  const [homepageMode, setHomepageMode] = useState<'editorial' | 'playful'>(() => {
+  const [homepageMode, setHomepageMode] = useState<'editorial' | 'playful' | 'curator'>(() => {
     const saved = localStorage.getItem('homepage_style');
-    return saved === 'playful' ? 'playful' : 'editorial';
+    if (saved === 'playful' || saved === 'curator' || saved === 'editorial') {
+      return saved;
+    }
+    return 'curator'; // Default to the newly requested curator mode or saved mode
   });
 
   useEffect(() => {
@@ -1148,10 +1201,9 @@ export default function App() {
     }
   }, [isDark]);
 
-  const toggleHomepageMode = () => {
-    const nextMode = homepageMode === 'editorial' ? 'playful' : 'editorial';
-    setHomepageMode(nextMode);
-    localStorage.setItem('homepage_style', nextMode);
+  const handleSetHomepageMode = (mode: 'editorial' | 'playful' | 'curator') => {
+    setHomepageMode(mode);
+    localStorage.setItem('homepage_style', mode);
   };
 
   return (
@@ -1162,13 +1214,15 @@ export default function App() {
           isDark={isDark} 
           toggleTheme={() => setIsDark(!isDark)} 
           homepageMode={homepageMode}
-          toggleHomepageMode={toggleHomepageMode}
+          setHomepageMode={handleSetHomepageMode}
         />
         <Routes>
           <Route 
             path="/" 
             element={
-              homepageMode === 'playful' ? (
+              homepageMode === 'curator' ? (
+                <CuratorPortfolio projects={projects} writings={writings} />
+              ) : homepageMode === 'playful' ? (
                 <PlayfulPortfolio projects={projects} writings={writings} />
               ) : (
                 <Portfolio />

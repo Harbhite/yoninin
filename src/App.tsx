@@ -21,8 +21,10 @@ import {
   ChevronRight,
   Sun,
   Moon,
-  Compass
+  Compass,
+  Sparkles
 } from 'lucide-react';
+import { PlayfulPortfolio } from './components/PlayfulPortfolio';
 
 function CustomCursor() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -81,12 +83,22 @@ function CustomCursor() {
   );
 }
 
-function Header({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => void }) {
+function Header({ 
+  isDark, 
+  toggleTheme,
+  homepageMode,
+  toggleHomepageMode
+}: { 
+  isDark: boolean; 
+  toggleTheme: () => void;
+  homepageMode: 'editorial' | 'playful';
+  toggleHomepageMode: () => void;
+}) {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-8 bg-transparent pointer-events-none">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-6 md:py-8 bg-transparent pointer-events-none">
       <Link to="/" className="font-mono text-xs font-bold tracking-[0.3em] uppercase cursor-pointer text-[#1a1a1a] dark:text-white hover:opacity-60 transition-opacity pointer-events-auto">
         Habibi
       </Link>
@@ -106,15 +118,42 @@ function Header({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => v
         )}
       </div>
 
-      <div className="flex items-center gap-6 pointer-events-auto">
+      <div className="flex items-center gap-3 md:gap-4 pointer-events-auto">
+        {/* Style switch button beside light button */}
+        <motion.button
+          onClick={toggleHomepageMode}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="relative h-10 px-3.5 flex items-center gap-2 cursor-pointer group rounded-full border border-[#1a1a1a]/15 dark:border-white/15 hover:border-[#1a1a1a]/40 dark:hover:border-white/40 bg-white/70 dark:bg-stone-900/70 backdrop-blur-md transition-all shadow-sm"
+          title={`Switch to ${homepageMode === 'editorial' ? 'Studio' : 'Editorial'} Layout`}
+          aria-label="Toggle Homepage Layout"
+        >
+          {homepageMode === 'editorial' ? (
+            <>
+              <Sparkles size={14} className="text-[#c24b10] dark:text-[#ea580c] animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#1a1a1a]/80 dark:text-white/80 font-semibold">
+                Studio View
+              </span>
+            </>
+          ) : (
+            <>
+              <BookOpen size={14} className="text-stone-700 dark:text-stone-300" />
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#1a1a1a]/80 dark:text-white/80 font-semibold">
+                Editorial View
+              </span>
+            </>
+          )}
+        </motion.button>
+
+        {/* Theme toggle */}
         <motion.button 
           onClick={toggleTheme}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="relative w-10 h-10 flex items-center justify-center cursor-pointer group"
+          className="relative w-10 h-10 flex items-center justify-center cursor-pointer group bg-white/70 dark:bg-stone-900/70 backdrop-blur-md rounded-full shadow-sm"
           aria-label="Toggle Theme"
         >
-          <div className="absolute inset-0 border border-[#1a1a1a]/10 dark:border-white/10 rounded-full group-hover:border-[#1a1a1a]/30 dark:group-hover:border-white/30 transition-colors"></div>
+          <div className="absolute inset-0 border border-[#1a1a1a]/15 dark:border-white/15 rounded-full group-hover:border-[#1a1a1a]/40 dark:group-hover:border-white/40 transition-colors"></div>
           <motion.div
             initial={false}
             animate={{ rotate: isDark ? 0 : 180, scale: isDark ? 1 : 0.8 }}
@@ -1096,6 +1135,10 @@ function Portfolio() {
 
 export default function App() {
   const [isDark, setIsDark] = useState(true);
+  const [homepageMode, setHomepageMode] = useState<'editorial' | 'playful'>(() => {
+    const saved = localStorage.getItem('homepage_style');
+    return saved === 'playful' ? 'playful' : 'editorial';
+  });
 
   useEffect(() => {
     if (isDark) {
@@ -1105,13 +1148,33 @@ export default function App() {
     }
   }, [isDark]);
 
+  const toggleHomepageMode = () => {
+    const nextMode = homepageMode === 'editorial' ? 'playful' : 'editorial';
+    setHomepageMode(nextMode);
+    localStorage.setItem('homepage_style', nextMode);
+  };
+
   return (
     <div className="min-h-screen bg-[#f5f2ed] transition-colors dark:bg-black text-[#1a1a1a] dark:text-white selection:bg-[#1a1a1a] dark:selection:bg-white selection:text-[#f5f2ed] dark:selection:text-black md:cursor-none">
       <HashRouter>
         <CustomCursor />
-        <Header isDark={isDark} toggleTheme={() => setIsDark(!isDark)} />
+        <Header 
+          isDark={isDark} 
+          toggleTheme={() => setIsDark(!isDark)} 
+          homepageMode={homepageMode}
+          toggleHomepageMode={toggleHomepageMode}
+        />
         <Routes>
-          <Route path="/" element={<Portfolio />} />
+          <Route 
+            path="/" 
+            element={
+              homepageMode === 'playful' ? (
+                <PlayfulPortfolio projects={projects} writings={writings} />
+              ) : (
+                <Portfolio />
+              )
+            } 
+          />
           <Route path="/writing/:slug" element={<WritingPieceDetail />} />
         </Routes>
         <Footer />
